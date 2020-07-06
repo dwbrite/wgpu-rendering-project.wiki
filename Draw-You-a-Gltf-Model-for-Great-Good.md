@@ -8,7 +8,7 @@ Yeah buddy, you drew a triangle, now you're ready to draw a suzanne. :sunglasses
 
 Here's the plan, big man:
 
-Hop off the can, drop into Blender-san, create a Suzanne, add a material with a texture - bam - save the texture as a png, paint some vertices, and export as gltf.
+Hop off the can, drop into Blender-san, create a Suzanne, and add a material with a texture - bam - save the texture as a png, paint some vertices, and export as gltf.
 
 Now, how does a gltf file work? Truthfully I have no idea, but you don't really need to know everything yet.
 
