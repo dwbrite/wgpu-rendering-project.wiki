@@ -34,4 +34,4 @@ In the wise words of Ernest Hemingway: "_Why waste time say lot word when few wo
 
 Once you have a window and swapchain, it's time for fun stuff!
 
-[Draw you a triangle for great good](https://github.com/dwbrite/wgpu-rendering-project/wiki/How-to-Hello-Triangle-(without-code))
+[Draw You a Triangle for Great Good](https://github.com/dwbrite/wgpu-rendering-project/wiki/Draw-You-a-Triangle-for-Great-Good)
