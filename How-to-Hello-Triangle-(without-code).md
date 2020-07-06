@@ -72,6 +72,8 @@ Draw the RenderPass
 Finish the CommandEncoder and send the resulting CommandBuffer to the command Queue
 
 
+## you did it
 
+you drew a hello triangle
 
-... 
+good job, you
