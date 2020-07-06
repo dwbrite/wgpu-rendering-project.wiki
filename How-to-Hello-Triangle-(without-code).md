@@ -1,6 +1,7 @@
 What does it take to get "Hello Triangle"?
 
 This is a high level overview intended to get you familiar with the API.
+
 I very much recommend reading this and writing code on your own using the docs from docs.rs! 
 
 
@@ -10,6 +11,7 @@ Before you start reading this, make sure you have a surface, adapter, device, qu
 ## getting stuff ready
 
 First, make some vertices - screen space is (-1.0, -1.0) to (1.0, 1.0) :^)
+
 Include some colors, too!
 
 That might look like:
