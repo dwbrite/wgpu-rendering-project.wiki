@@ -67,7 +67,7 @@ Begin a `RenderPass` using the command encoder
 
 Set the RenderPass's pipeline
 Set the RenderPass's vertex buffer
-Draw the RenderPass
+Draw the RenderPass (use indices `0..3` -- we'll get into that later)
 
 Finish the CommandEncoder and send the resulting CommandBuffer to the command Queue
 
