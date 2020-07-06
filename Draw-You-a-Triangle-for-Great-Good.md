@@ -56,6 +56,7 @@ void main() {
 You'll need to compile and create `ShaderModule`s out of this GLSL. (dep: `shaderc`)
 
 Once that's done we can create a `RenderPipeline` using the shader modules and VertexBufferDescriptor from earlier.
+We'll talk about indices later, but for now use `index_format: IndexFormat::Uint32`.
 
 ## render() -- the function we call every "frame"
 
@@ -67,7 +68,7 @@ Begin a `RenderPass` using the command encoder
 
 Set the RenderPass's pipeline
 Set the RenderPass's vertex buffer
-Draw the RenderPass (use indices `0..3` -- we'll get into that later)
+Draw the RenderPass (use indices `0..3`)
 
 Finish the CommandEncoder and send the resulting CommandBuffer to the command Queue
 
