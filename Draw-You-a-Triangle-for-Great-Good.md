@@ -43,7 +43,7 @@ void main() {
 
 You'll need to [compile to spirv](https://docs.rs/shaderc/0.6.2/shaderc/struct.Compiler.html#method.compile_into_spirv) with [`shaderc`](https://crates.io/crates/shaderc), then [read the spirv into bytes](https://docs.rs/wgpu/0.5.2/wgpu/fn.read_spirv.html), and [create your `ShaderModule`s](https://docs.rs/wgpu/0.5.2/wgpu/struct.Device.html#method.create_shader_module).
 
-Once that's done we can [create a `RenderPipeline`](https://docs.rs/wgpu/0.5.2/wgpu/struct.Device.html#method.create_render_pipeline) using the shader modules and VertexBufferDescriptor from earlier.
+Once that's done we can [create a `RenderPipeline`](https://docs.rs/wgpu/0.5.2/wgpu/struct.Device.html#method.create_render_pipeline) using the shader modules and `VertexBufferDescriptor` from earlier.
 
 We'll talk about indices later, but for now use `index_format: IndexFormat::Uint32`.
 
