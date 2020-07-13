@@ -1,32 +1,22 @@
-What does it take to get "Hello Triangle"?
+## Prerequisites
 
-This is a high level overview intended to get you familiar with the API.
+* `Surface`
+* `Adapter`
+* `Device`
+* `Queue`
+* `SwapChain`
 
-I very much recommend reading this and writing code on your own using the docs from docs.rs! 
+## Foreword
 
+## Vertices & Shaders
 
-## prerequisites
-Before you start reading this, make sure you have a surface, adapter, device, queue, and swapchain.
+First, [create some vertices](https://github.com/dwbrite/wgpu-rendering-project/wiki/Real-Fast:-Vertices) and [get them ready for use](https://github.com/dwbrite/wgpu-rendering-project/wiki/Real-Fast:-Vertices#using-vertexdata).
 
-## getting stuff ready
+Now you should have `Buffer` of vertices and an easy way to get the `VertexBufferDescriptor` of said vertices.
 
-First, make some vertices - screen space is (-1.0, -1.0) to (1.0, 1.0) :^)
+At some point you'll need to write shaders. The vertex shader for this example looks like:
 
-Include some colors, too!
-
-That might look like:
-
-    Vertex { position: [0.0, 0.5, 0.0], color: [1.0, 0.0, 0.0] },
-    Vertex { position: [-0.5, -0.5, 0.0], color: [0.0, 1.0, 0.0] },
-    Vertex { position: [0.5, -0.5, 0.0], color: [0.0, 0.0, 1.0] },
-
-Now create a `Buffer` with that data! (dep: `bytemuck`)
-
-Next, create a `VertexBufferDescriptor` so that the vertex shader knows how a "Vertex" is defined.
-
-At some point you'll need to write your shaders. The vertex shader for this example looks like:
-
-```
+```glsl
 #version 450
 
 layout(location=0) in vec3 a_position;
@@ -40,9 +30,7 @@ void main() {
 }
 ```
 
-Note how the data flows from the VertexBufferDescriptor to the vertex shader. Data going `out` of the vertex shader goes `in` to the fragment shader. very cool.
-
-```
+```glsl
 // shader.frag
 #version 450
 
@@ -53,28 +41,30 @@ void main() {
 }
 ```
 
-You'll need to compile and create `ShaderModule`s out of this GLSL. (dep: `shaderc`)
+You'll need to [compile to spirv](https://docs.rs/shaderc/0.6.2/shaderc/struct.Compiler.html#method.compile_into_spirv) with [`shaderc`](https://crates.io/crates/shaderc), then [read the spirv into bytes](https://docs.rs/wgpu/0.5.2/wgpu/fn.read_spirv.html), and [create your `ShaderModule`s](https://docs.rs/wgpu/0.5.2/wgpu/struct.Device.html#method.create_shader_module).
 
-Once that's done we can create a `RenderPipeline` using the shader modules and VertexBufferDescriptor from earlier.
+Once that's done we can [create a `RenderPipeline`](https://docs.rs/wgpu/0.5.2/wgpu/struct.Device.html#method.create_render_pipeline) using the shader modules and VertexBufferDescriptor from earlier.
+
 We'll talk about indices later, but for now use `index_format: IndexFormat::Uint32`.
 
 ## render() -- the function we call every "frame"
 
-Grab the next swapchain image
+Grab the [next swapchain image](https://docs.rs/wgpu/0.5.2/wgpu/struct.SwapChain.html#method.get_next_texture)
 
-Create a `CommandEncoder`
+[Create a `CommandEncoder`](https://docs.rs/wgpu/0.5.2/wgpu/struct.Device.html#method.create_command_encoder)
 
-Begin a `RenderPass` using the command encoder
+[Begin a `RenderPass`](https://docs.rs/wgpu/0.5.2/wgpu/struct.CommandEncoder.html#method.begin_render_pass) using the command encoder
 
-Set the RenderPass's pipeline
-Set the RenderPass's vertex buffer
-Draw the RenderPass (use indices `0..3`)
+[Set the RenderPass's pipeline](https://docs.rs/wgpu/0.5.2/wgpu/struct.RenderPass.html#method.set_pipeline)
 
-Finish the CommandEncoder and send the resulting CommandBuffer to the command Queue
+[Set the RenderPass's vertex buffer](https://docs.rs/wgpu/0.5.2/wgpu/struct.RenderPass.html#method.set_vertex_buffer)
 
+[Draw the RenderPass](https://docs.rs/wgpu/0.5.2/wgpu/struct.RenderPass.html#method.draw_indexed) (use indices `0..3`)
 
-## you did it
+[Finish the CommandEncoder](https://docs.rs/wgpu/0.5.2/wgpu/struct.CommandEncoder.html#method.finish) and [submit the resulting CommandBuffer to the command Queue](https://docs.rs/wgpu/0.5.2/wgpu/struct.Queue.html#method.submit)
 
-you drew a hello triangle
+## Done!
 
-good job, you
+you've drawn a hello triangle!
+
+good job, you :)
