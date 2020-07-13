@@ -21,7 +21,7 @@ unsafe impl bytemuck::Pod for GltfVertex {}
 
 The first vertices you'll create will probably have a `position: [f32;3],` and a `color: [f32;3]`
 
-With those fields, here's how you'd manually create the "hello triangle". Very cool :sunglasses:.
+With those fields, here's how you'd manually create the "hello triangle". very cool. :sunglasses:
 ```rust
 let triangle_verts = vec![
     Vertex { position: [0.0, 0.5, 0.0], color: [1.0, 0.0, 0.0] },
