@@ -1,6 +1,6 @@
 ## Foreword
 
-Make sure you've read the first few chapters of Learn Wgpu, `Dependencies and the window` through `The Swapchain`, so that you have the tools you need to get started.
+Make sure you've read the first few chapters of [Learn Wgpu](https://sotrh.github.io/learn-wgpu/), `Introduction` through `The Swapchain`, so that you have the tools you need to get started.
 
 #### Prerequisites
 
