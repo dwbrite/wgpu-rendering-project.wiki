@@ -1,12 +1,12 @@
-## Prerequisites
+## Foreword
+
+Make sure you've read the first few chapters of Learn Wgpu [Dependencies and the window, The Swapchain]
 
 * `Surface`
 * `Adapter`
 * `Device`
 * `Queue`
 * `SwapChain`
-
-## Foreword
 
 ## Vertices & Shaders
 
