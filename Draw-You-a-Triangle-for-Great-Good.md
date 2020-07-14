@@ -1,6 +1,8 @@
 ## Foreword
 
-Make sure you've read the first few chapters of Learn Wgpu [Dependencies and the window, The Swapchain]
+Make sure you've read the first few chapters of Learn Wgpu, `Dependencies and the window` through `The Swapchain`, so that you have the tools you need to get started.
+
+#### Prerequisites
 
 * `Surface`
 * `Adapter`
