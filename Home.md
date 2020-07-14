@@ -15,7 +15,7 @@ Create pools* | Create pools*
 Create render pass(es) | Create render pass(es)
 Create swapchain and get images | Create swapchain and get images
 
-To get started with wgpu, [Learn Wgpu](https://sotrh.github.io/learn-wgpu/) is probably the best resource. But I got a little lost with all the code. I'm much better with reading an overview of systems + docs, and putting it together myself. That's why I'm writing this wiki! My goal is to describe how to use wgpu in as few words as possible, and with near-zero code.
+To get started with wgpu, [Learn Wgpu](https://sotrh.github.io/learn-wgpu/) is probably the best resource. But I got a little lost with all the code. I'm much better with reading an docs and an overview of systems, then putting everything together myself. That's why I'm writing this wiki! My goal is to describe how to use wgpu in as few words as possible, and with near-zero code.
 
 In the wise words of Ernest Hemingway: "_Why waste time say lot word when few word do trick_"?
 
