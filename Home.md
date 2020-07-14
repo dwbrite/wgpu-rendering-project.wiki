@@ -24,3 +24,10 @@ Once you have a window and swapchain, it's time to [Draw You a Triangle for Grea
 
 ***
 \* _I have no idea how similar creating resource pools is, but uh... let's just call it close enough._ 
+
+***
+
+## TODO 
+
+- Projection matrices +/ uniforms
+- Instancing
