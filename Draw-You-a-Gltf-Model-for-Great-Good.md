@@ -1,12 +1,6 @@
-_Woah_
-
-_Wait_
-
-_What?!_
+_Woah._ _Wait?_ _What?!_
 
 Yeah buddy, you drew a triangle, now you're ready to draw a suzanne. :sunglasses:
-
-Here's the plan, big man:
 
 Hop into Blender, create a Suzanne, and add a material with a texture. Save the texture as a png, paint some vertices, and export as gltf.
 
@@ -14,7 +8,7 @@ Now, how does a gltf file work? Truthfully I have no idea, but you don't really 
 
 I think you can have scenes, and multiple objects, and you can even handle animation in there - but that's not the point of today.
 
-Rtfm of gltf-rs to import everything you need to get started. It's really only like 5 lines.
+Rtfm of gltf-rs to import everything you need to get started. You really only need like 5 lines.
 
 TL;DR: A "mesh" is made of zero or more "submeshes" (in this case one). A submesh is made of "primitives", which are simply a set of vertices, a material, and a set of indices. For our purposes, a material is just a diffuse texture. We can get into roughness, metalness, et al later.
 
