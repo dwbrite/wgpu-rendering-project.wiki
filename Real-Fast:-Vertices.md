@@ -12,8 +12,8 @@ Now that we have that out of the way, how do we use `Pod`? Say we have a struct 
 #[derive(Copy, Clone, Debug)]
 struct VertexData { ... }
 
-unsafe impl bytemuck::Zeroable for GltfVertex {}
-unsafe impl bytemuck::Pod for GltfVertex {}
+unsafe impl bytemuck::Zeroable for VertexData {}
+unsafe impl bytemuck::Pod for VertexData {}
 ```
 
 
