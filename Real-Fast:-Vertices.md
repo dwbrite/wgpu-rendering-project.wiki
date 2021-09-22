@@ -3,7 +3,7 @@
 In order to send information to the GPU, we need to be able to turn structs into bytes.
 To do this, we'll be using the `bytemuck` crate. Specifically, we'll be using [`bytemuck::Pod`](https://docs.rs/bytemuck/1.2.0/bytemuck/trait.Pod.html). 
 
-`Pod` means "plain old data". There are some restrictions with `Pod`, such as `bool` and `char` being illegal, and (I think?) the data must 16 byte aligned without padding - which means, for example, that `u8` must come in pairs. _Plain old data must also be [Zeroable](https://docs.rs/bytemuck/1.2.0/bytemuck/trait.Zeroable.html) and `Copy`able._
+`Pod` means "plain old data". There are some restrictions with `Pod`, such as `bool` and `char` being illegal, and (I think?) the data must 16 bit aligned without padding - which means, for example, that `u8` must come in pairs. _Plain old data must also be [Zeroable](https://docs.rs/bytemuck/1.2.0/bytemuck/trait.Zeroable.html) and `Copy`able._
 
 Now that we have that out of the way, how do we use `Pod`? Say we have a struct `VertexData` which follows the above rules. Simply add the `#[repr(C)]` and `#[derive(Copy)]` attributes to `VertexData`. Then impl the `Zeroable` and `Pod` traits for `VertexData`. Easy! You'll probably want to derive `Clone` and `Debug` for ease of use later :wink:
 
